@@ -1,3 +1,4 @@
+# Updated to trigger the initial inventory workflow on the default branch.
 #!/usr/bin/env python3
 """Export LBank linear futures instruments and their live tickers.
 
