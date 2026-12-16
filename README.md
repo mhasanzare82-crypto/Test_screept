@@ -26,3 +26,10 @@ The documented instruments endpoint provides the trading pair, base/quote coins,
 - `lbank_linear_futures_inventory.json`
 - `lbank_linear_futures_inventory.csv`
 - `lbank_linear_futures_raw.json` — complete raw responses for future field mapping
+
+
+## Asset profile enrichment
+
+Run **Actions → Enrich LBank Asset Profiles → Run workflow** and select the feature branch or `main`. The workflow refreshes the LBank inventory, then attempts conservative external identification using CoinGecko (crypto) and Yahoo Finance (exact-symbol quote metadata).
+
+It creates a separate `lbank-asset-profiles` artifact containing JSON and CSV profiles with descriptions where available, contract specifications, live market fields, source URLs, match confidence, and explicit review statuses. Raw inventory outputs are retained separately. Ambiguous or unmatched symbols are marked for manual review; the workflow does not infer a definitive identity from a ticker string alone.
