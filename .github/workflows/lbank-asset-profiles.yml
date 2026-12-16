@@ -1,0 +1,39 @@
+name: Enrich LBank Asset Profiles
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/lbank-asset-profiles.yml"
+      - "scripts/enrich_asset_profiles.py"
+
+permissions:
+  contents: read
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch current LBank inventory
+        run: python scripts/lbank_futures_inventory.py
+      - name: Enrich asset profiles
+        run: python scripts/enrich_asset_profiles.py
+      - name: Upload asset profiles
+        uses: actions/upload-artifact@v4
+        with:
+          name: lbank-asset-profiles
+          path: |
+            lbank-futures-export/
+            lbank-asset-profiles/
+            lbank-asset-profile-cache.json
+          if-no-files-found: error
+          retention-days: 14
